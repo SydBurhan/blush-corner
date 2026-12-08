@@ -99,7 +99,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media(max-width:560px){.hero{padding-top:110px}}
 .hero .wrap{max-width:1320px;flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;width:100%}
 .hero .copy{align-self:center;padding-block:clamp(24px,4vw,48px) clamp(40px,6vw,80px)}
-.hero h1{font-size:clamp(46px,5.6vw,84px);line-height:1;letter-spacing:-.01em;color:#fbf2ef}
+.hero .lead{max-width:30em}
+.hero h1{font-size:clamp(46px,min(5.8vw,10.5svh),104px);line-height:1;letter-spacing:-.01em;color:#fbf2ef}
 .hero h1 em{color:#e4c68f}
 .hero .lead{margin:24px 0 32px;font-size:18px;color:#e3d0c9}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
@@ -107,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media (hover:hover) and (pointer:fine){.cta .link:hover{color:#e4c68f;border-color:#e4c68f}}
 .hero h1,.hero .lead,.cta{animation:up .8s var(--ease-out) both}
 .hero h1{animation-delay:.1s}.hero .lead{animation-delay:.19s}.cta{animation-delay:.28s}
-.frame{position:relative;justify-self:center;height:min(76svh,660px);aspect-ratio:3/4.1;max-width:100%}
+.frame{position:relative;justify-self:center;height:min(calc(100svh - 110px),860px);aspect-ratio:3/4.1;max-width:100%}
 .frame .arch{height:100%;border-radius:999px 999px 0 0;box-shadow:0 0 0 1px rgb(228 198 143/.35),0 30px 80px rgb(0 0 0/.35);animation:unveil 1.1s var(--ease-out) both}
 .frame .arch::before{inset:12px 12px 0}
 .frame img{animation:settle 1.8s var(--ease-out) both}
