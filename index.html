@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blush Corner, Wah Cantt</title>
 <meta name="claude:search" content="Website for a ladies-only beauty salon in Wah Cantt offering bridal and party makeup, hair, facials and waxing. Visitors see signature services in arched frames, the four wedding-day looks, the full price list, and book any service on WhatsApp. Ivory, oxblood and champagne gold with Bodoni type.">
 <meta name="description" content="Ladies-only beauty salon in Wah Cantt. Bridal and party makeup, hair, facials and waxing. Open daily 11:30 AM to 8 PM. Book on WhatsApp.">
-<meta name="theme-color" content="#5a1d29">
+<meta name="theme-color" content="#f5e3de">
 <link rel="canonical" href="https://blushcorner.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blush Corner, Wah Cantt">
@@ -27,27 +27,36 @@
 /* VOICE   hushed and assured, like a bridal studio's appointment book
    IDEA    Mughal arches: every picture sits in a mehrab-shaped frame, like jharokha windows
    PICTURE a tall arched frame in the hero holding the salon's best photo (img/hero.jpg)
-   COLOUR  ivory ground, oxblood (bridal red) bands, champagne gold for detail
+   COLOUR  blush ground (the salon's name), oxblood bridal bands, champagne gold for detail
    TYPE    Bodoni Moda with italic accents, Jost text, Parisienne only for the sign */
 @font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Parisienne;src:url(fonts/parisienne-latin-400-normal.woff2) format('woff2');font-display:swap}
-:root{color-scheme:light;--bg:#f8f2ec;--ink:#24161a;--soft:#6c5a5e;--line:#e4d6cd;--ox:#5a1d29;--ox2:#43141e;--gold:#c09a5b;--goldt:#8b6b33;--pale:#f1e6dc}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);color-scheme:light;--bg:#f5e3de;--ink:#24161a;--soft:#6c5a5e;--line:#e3c8c0;--ox:#5a1d29;--ox2:#43141e;--gold:#c09a5b;--goldt:#76592a;--pale:#edd3cc}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button{touch-action:manipulation}
+.btn,.chips a,.days a,.trio a,.badge,.mark{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Bodoni,Didot,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(36px,5vw,56px)}
 em{font-style:italic;color:var(--goldt)}
 a{color:inherit}
 img{display:block;width:100%;height:100%;object-fit:cover}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.bridal :focus-visible,.close :focus-visible{outline-color:#e4c68f}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ox);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none}.skip:focus{top:12px}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
 .lead{color:var(--soft);max-width:34em;text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid currentColor;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid currentColor}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#24161a}
-.btn.gold:hover{background:#d2ae70}
+.btn{transition:background-color .2s ease,transform .12s var(--ease-out)}
+.btn:active,.days a:active{transform:scale(.97)}
+.trio a:active .arch{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.btn.gold:hover{background:#d2ae70}}
+
 .btn svg{width:18px;height:18px;fill:currentColor}
 /* arch: the one shape used for every picture; .ph is the designed fallback until a photo is added */
 .arch{position:relative;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--ph,linear-gradient(160deg,#6d2533,#3c121b))}
@@ -56,25 +65,32 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .arch img{position:relative}
 .arch:has(img){background:var(--pale)}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.08)}}
+@keyframes fade{from{opacity:0}}
+@supports (animation-timeline:view()){.days li{animation:up linear both;animation-timeline:view();animation-range:entry 10% entry 60%}.days li:nth-child(2){animation-range:entry 18% entry 68%}.days li:nth-child(3){animation-range:entry 26% entry 76%}.days li:nth-child(4){animation-range:entry 34% entry 84%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-name:fade!important;transform:none!important;transition-property:opacity,background-color,color!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:20px}
-.mark{text-decoration:none;font:400 36px/1 Parisienne,cursive;color:var(--goldt)}
+.top{padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:20px}
+.mark{display:inline-block;padding-block:5px;text-decoration:none;font:400 36px/1 Parisienne,cursive;color:var(--goldt)}
 .mark span{font:italic 500 15px Bodoni,serif;color:var(--ink);margin-left:4px}
 .top nav{display:flex;gap:4px 26px;flex-wrap:wrap;align-items:center}
 .top nav a{text-decoration:none;padding:10px 0;color:var(--soft)}
-.top nav a:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.top nav a:hover{color:var(--ink)}}
 .top nav .btn{min-height:42px;padding:0 18px;color:var(--ox)}
-@media(max-width:560px){.top nav .btn{display:none}.top{padding-block:14px 6px}.top nav a{padding:6px 0}}
+@media(max-width:560px){.top nav .btn{display:none}.top{padding-block:14px 4px}.top nav a{padding:11px 0}}
 </style>
 <header class="wrap top">
-  <a class="mark" href="#">Blush<span>corner</span></a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#prices">Prices</a><a href="#visit">Visit</a><a class="btn" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment">Book</a></nav>
+  <a class="mark" href="#" aria-label="Blush Corner, back to top">Blush<span>corner</span></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#prices">Prices</a><a href="#visit">Visit</a><a class="btn" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment">Book on WhatsApp</a></nav>
 </header>
+<main id="main">
 
 <style>
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(12px,2.5vw,32px) clamp(36px,4vw,56px)}
@@ -83,11 +99,17 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hero .lead{margin:22px 0 30px;font-size:18px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .cta .link{color:var(--ox);font-weight:500;text-decoration:none;padding:12px 0;border-bottom:1px solid currentColor}
-.cta .link:hover{color:var(--goldt)}
+@media (hover:hover) and (pointer:fine){.cta .link:hover{color:var(--goldt)}}
+.hero h1,.hero .lead,.cta{animation:up .8s var(--ease-out) both}
+.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.19s}.cta{animation-delay:.28s}
+.frame .arch{animation:unveil 1.1s var(--ease-out) both}
+.frame img{animation:settle 1.8s var(--ease-out) both}
+.frame::before{animation:fade 1.2s var(--ease-out) .6s both}
+.badge{animation:up .6s var(--ease-out) .7s both}
 .frame{position:relative;max-width:380px;width:100%;justify-self:center;isolation:isolate}
 .frame::before{content:"";position:absolute;inset:-14% -22%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23b08a4c' stroke-width='.9'%3E%3Crect x='12' y='12' width='20' height='20'/%3E%3Crect x='12' y='12' width='20' height='20' transform='rotate(45 22 22)'/%3E%3Cpath d='M0 22h7.9M36.1 22H44M22 0v7.9M22 36.1V44'/%3E%3C/g%3E%3C/svg%3E") center/44px;opacity:.55;-webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent)}
 .frame .arch{aspect-ratio:3/4.1}
-.badge{position:absolute;left:-28px;bottom:36px;z-index:2;background:var(--bg);padding:14px 20px;border-radius:16px;box-shadow:0 14px 30px rgb(60 20 30/.14);text-decoration:none;line-height:1.3}
+.badge{position:absolute;left:-28px;bottom:36px;z-index:2;background:#fbf2ef;padding:14px 20px;border-radius:16px;box-shadow:0 14px 30px rgb(60 20 30/.14);text-decoration:none;line-height:1.3}
 .badge b{display:block;font:500 28px Bodoni,serif}
 .badge small{color:var(--soft);font-size:13px}
 @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.frame{max-width:210px;order:-1}.frame .arch{aspect-ratio:3/3.5}.badge{left:-34px;bottom:14px;padding:8px 14px;border-radius:12px}.badge b{font-size:19px}.badge small{font-size:12px}.hero .cta .gold{display:none}}
@@ -95,17 +117,16 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="where">Ladies-only salon · Lala Rukh, Wah Cantt</p>
       <h1>Bridal, makeup &amp; hair, done <em>beautifully</em></h1>
-      <p class="lead">Bridal and party makeup, facials, hair and waxing, all done at our salon in Wah Cantt. Open every day from 11:30&nbsp;AM to 8&nbsp;PM.</p>
+      <p class="lead">A ladies-only salon on Lala Rukh, Wah Cantt, for bridal and party makeup, facials, hair and waxing. Open every day from 11:30&nbsp;AM to 8&nbsp;PM.</p>
       <div class="cta">
         <a class="btn gold" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Book on WhatsApp</a>
-        <a class="link" href="#prices">See the price list →</a>
+        <a class="link" href="#prices">See the price list</a>
       </div>
     </div>
     <div class="frame">
       <div class="arch"><span class="ph" aria-hidden="true">Blush</span><img src="img/hero.jpg" alt="Bridal hands with mehndi and bangles" onerror="this.remove()"></div>
-      <a class="badge" href="https://www.google.com/maps/search/?api=1&amp;query=Blush+Corner+Wah+Cantt"><b>4.8 ★</b><small>83 reviews on Google</small></a>
+      <a class="badge" href="https://www.google.com/maps/search/?api=1&amp;query=Blush+Corner+Wah+Cantt" aria-label="Rated 4.8 out of 5 from 83 Google reviews"><b aria-hidden="true">4.8 ★</b><small aria-hidden="true">83 reviews on Google</small></a>
     </div>
   </div>
 </section>
@@ -115,20 +136,23 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .services .head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:40px}
 .trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 .trio a{display:block;text-decoration:none}
-.trio .arch{aspect-ratio:3/4;margin-bottom:22px;transition:transform .5s}
-.trio a:hover .arch{transform:translateY(-6px)}
+.trio .arch{aspect-ratio:3/4;margin-bottom:22px;transition:transform .25s var(--ease-out)}
+.trio img{transition:transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.trio a:hover .arch{transform:translateY(-4px)}.trio a:hover img{transform:scale(1.04)}}
 .trio h3{font-size:30px}
 .trio p{color:var(--soft);margin:8px 0 10px;font-size:16px}
 .trio .from{color:var(--goldt);font-weight:500;white-space:nowrap}
-@media(max-width:800px){.trio{grid-template-columns:1fr;max-width:420px}.trio .arch{aspect-ratio:4/3.4}}
+@media(max-width:800px){.trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 6px;scroll-padding-inline:max(5vw,18px)}.trio::-webkit-scrollbar{display:none}.trio li{scroll-snap-align:start}.trio .arch{aspect-ratio:3/3.6;margin-bottom:16px}.trio h3{font-size:25px}.swipe{display:block}}
+.swipe{display:none;color:var(--soft);font-size:14px;margin:14px 0 0}
 </style>
 <section class="wrap services" id="services">
-  <div class="head"><h2>What we <em>do</em></h2><p class="lead">Three things most of our clients come in for. Tap one to ask about it on WhatsApp.</p></div>
+  <div class="head"><h2>What we do</h2><p class="lead">Choose one to ask about it on WhatsApp.</p></div>
   <ul class="trio">
     <li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20bridal%20makeup"><div class="arch"><span class="ph" aria-hidden="true">Bridal</span><img src="img/bridal.jpg" alt="Bridal makeup" loading="lazy" onerror="this.remove()"></div><h3>Bridal makeup</h3><p>Looks for Mehndi, Nikah, Barat and Walima, planned with you ahead of the wedding.</p><span class="from">From Rs&nbsp;10,000</span></a></li>
     <li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20party%20/%20engagement%20makeup"><div class="arch" style="--ph:linear-gradient(160deg,#b98a7e,#7a4a46)"><span class="ph" aria-hidden="true">Party</span><img src="img/party.jpg" alt="Party makeup" loading="lazy" onerror="this.remove()"></div><h3>Party &amp; engagement</h3><p>Makeup for engagements, weddings you're attending, and evenings out.</p><span class="from">From Rs&nbsp;4,000</span></a></li>
     <li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20hair%20/%20skin%20/%20waxing"><div class="arch" style="--ph:linear-gradient(160deg,#a48562,#5e4630)"><span class="ph" aria-hidden="true">Hair</span><img src="img/hair.jpg" alt="Hair styling" loading="lazy" onerror="this.remove()"></div><h3>Hair, skin &amp; waxing</h3><p>Cuts, colour, rebonding and keratin, plus facials and full waxing.</p><span class="from">From Rs&nbsp;100</span></a></li>
   </ul>
+  <p class="swipe">Swipe to see all three</p>
 </section>
 
 <style>
@@ -137,8 +161,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .bridal .top2{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:56px}
 .bridal .lead{color:#e3d0c9}
 .days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);counter-reset:d}
-.days a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:52px 14px 30px;border:1px solid rgb(228 198 143/.45);border-radius:999px 999px 4px 4px;text-decoration:none;transition:background .25s,border-color .25s;min-height:230px;justify-content:flex-end}
-.days a:hover{background:rgb(228 198 143/.08);border-color:#e4c68f}
+.days a{transition:background-color .2s ease,border-color .2s ease,transform .2s var(--ease-out);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:52px 14px 30px;border:1px solid rgb(228 198 143/.45);border-radius:999px 999px 4px 4px;text-decoration:none;min-height:230px;justify-content:flex-end}
+@media (hover:hover) and (pointer:fine){.days a:hover{background:rgb(228 198 143/.08);border-color:#e4c68f;transform:translateY(-4px)}}
 .days small{color:#d9c1b8;font-size:13px}
 .days .d{font:500 clamp(28px,2.6vw,36px) Bodoni,serif}
 .days b{font-weight:500;color:#e4c68f;white-space:nowrap}
@@ -147,7 +171,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 </style>
 <section class="bridal" id="bridal">
   <div class="wrap">
-    <div class="top2"><h2>Four days, <em>four looks</em></h2><p class="lead">Message us your wedding dates and which events you need. We'll plan each look with you. Wedding season gets busy, so it helps to book early.</p></div>
+    <div class="top2"><h2>Four days, four looks</h2><p class="lead">Message us your wedding dates and which events you need. We'll plan each look with you. Wedding season gets busy, so it helps to book early.</p></div>
     <ul class="days"><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Mehndi%20bridal%20makeup"><small>Day 1</small><span class="d">Mehndi</span><b>Rs 10,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Nikah%20bridal%20makeup"><small>Day 2</small><span class="d">Nikah</span><b>Rs 15,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Barat%20bridal%20makeup"><small>Day 3</small><span class="d">Barat</span><b>Rs 30,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Walima%20bridal%20makeup"><small>Day 4</small><span class="d">Walima</span><b>Rs 28,000</b></a></li></ul>
     <a class="btn" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20bridal%20makeup.%20My%20wedding%20dates%20are%3A%20">Send us your wedding dates</a>
   </div>
@@ -157,28 +181,30 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 <style>
 .prices{background:var(--pale);padding-block:clamp(56px,8vw,112px)}
 .prices .head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:44px}
+.chips{display:none}
+@media(max-width:800px){.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--pale);margin:0 calc(-1*max(5vw,18px)) 24px;padding:10px max(5vw,18px)}.chips::-webkit-scrollbar{display:none}.chips a{flex:none;display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;padding:0 16px;border:1px solid #8f7466;border-radius:999px;background:var(--bg)}.chips a:active{background:var(--gold)}.cat{scroll-margin-top:64px}.prices .head{margin-bottom:24px}}
 .menu{columns:2 340px;column-gap:clamp(32px,6vw,96px)}
 .cat{break-inside:avoid;margin-bottom:42px}
 .cat h3{font-size:26px;padding-bottom:12px;border-bottom:1px solid var(--gold)}
 .cat .note{font-size:14px;color:var(--soft);margin:10px 0 0}
 .cat ul{list-style:none;margin:0;padding:0}
 .cat a{display:flex;align-items:baseline;gap:10px;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
-.cat i{flex:1;border-bottom:1px dotted #cdb9ad;transform:translateY(-5px)}
+.cat i{flex:1;border-bottom:1px dotted #c4a69c;transform:translateY(-5px)}
 .cat b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cat a::after{content:"Book";font-size:13px;color:var(--goldt);width:0;overflow:hidden;opacity:0;transition:width .2s,opacity .2s}
-.cat a:hover::after,.cat a:focus-visible::after{width:36px;opacity:1}
-.cat a:hover span{color:var(--ox)}
+@media (hover:hover) and (pointer:fine){.cat a::after{content:"Book";font-size:13px;color:var(--goldt);width:36px;text-align:right;opacity:0;transform:translateX(-6px);transition:opacity .15s ease,transform .2s var(--ease-out)}.cat a:hover::after,.cat a:focus-visible::after{opacity:1;transform:none}.cat a:hover span{color:var(--ox)}}
+.cat a:active{background:rgb(90 29 41/.05)}
 </style>
 <section class="prices" id="prices">
   <div class="wrap">
-    <div class="head"><h2>Price <em>list</em></h2><p class="lead">Tap any service to message us about it. We'll reply on WhatsApp with an open time.</p></div>
+    <div class="head"><h2>Price list</h2><p class="lead">Choose any service to book it on WhatsApp. We'll reply with an open time.</p></div>
+    <nav class="chips" aria-label="Price categories"><a href="#p-brows-waxing">Brows &amp; waxing</a><a href="#p-skin-facials">Skin &amp; facials</a><a href="#p-haircuts">Haircuts</a><a href="#p-colour-treatments">Colour &amp; treatments</a><a href="#p-hands-feet">Hands &amp; feet</a><a href="#p-makeup">Makeup</a></nav>
     <div class="menu">
-<section class="cat"><h3>Brows &amp; waxing</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Eyebrows" aria-label="Book Eyebrows, Rs 200, on WhatsApp"><span>Eyebrows</span><i></i><b>Rs 200</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Upper%20lips" aria-label="Book Upper lips, Rs 100, on WhatsApp"><span>Upper lips</span><i></i><b>Rs 100</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20half%20arms" aria-label="Book Wax, half arms, Rs 700, on WhatsApp"><span>Wax, half arms</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20full%20arms" aria-label="Book Wax, full arms, Rs 1,400, on WhatsApp"><span>Wax, full arms</span><i></i><b>Rs 1,400</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20half%20legs" aria-label="Book Wax, half legs, Rs 900, on WhatsApp"><span>Wax, half legs</span><i></i><b>Rs 900</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20full%20legs" aria-label="Book Wax, full legs, Rs 1,800, on WhatsApp"><span>Wax, full legs</span><i></i><b>Rs 1,800</b></a></li></ul></section>
-<section class="cat"><h3>Skin &amp; facials</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Whitening%20bleach" aria-label="Book Whitening bleach, Rs 700, on WhatsApp"><span>Whitening bleach</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Cleansing" aria-label="Book Cleansing, Rs 1,200, on WhatsApp"><span>Cleansing</span><i></i><b>Rs 1,200</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Face%20polish" aria-label="Book Face polish, Rs 2,000, on WhatsApp"><span>Face polish</span><i></i><b>Rs 2,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Whitening%20facial" aria-label="Book Whitening facial, Rs 2,500, on WhatsApp"><span>Whitening facial</span><i></i><b>Rs 2,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Derma%20Cos%20whitening%20facial" aria-label="Book Derma Cos whitening facial, Rs 3,000, on WhatsApp"><span>Derma Cos whitening facial</span><i></i><b>Rs 3,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Derma%20Cos%20anti-ageing%20facial" aria-label="Book Derma Cos anti-ageing facial, Rs 3,000, on WhatsApp"><span>Derma Cos anti-ageing facial</span><i></i><b>Rs 3,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%2024K%20gold%20whitening%20facial" aria-label="Book 24K gold whitening facial, Rs 3,500, on WhatsApp"><span>24K gold whitening facial</span><i></i><b>Rs 3,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Johnson%27s%20facial" aria-label="Book Johnson's facial, Rs 4,500, on WhatsApp"><span>Johnson's facial</span><i></i><b>Rs 4,500</b></a></li></ul></section>
-<section class="cat"><h3>Haircuts</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Haircut%2C%20children" aria-label="Book Haircut, children, Rs 700, on WhatsApp"><span>Haircut, children</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Haircut%2C%20adult" aria-label="Book Haircut, adult, Rs 1,500, on WhatsApp"><span>Haircut, adult</span><i></i><b>Rs 1,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Hair%20trim" aria-label="Book Hair trim, Rs 350, on WhatsApp"><span>Hair trim</span><i></i><b>Rs 350</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20U-shape%20cut" aria-label="Book U-shape cut, Rs 500, on WhatsApp"><span>U-shape cut</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Front%20flick" aria-label="Book Front flick, Rs 500, on WhatsApp"><span>Front flick</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Front%20layers" aria-label="Book Front layers, Rs 700, on WhatsApp"><span>Front layers</span><i></i><b>Rs 700</b></a></li></ul></section>
-<section class="cat"><h3>Colour &amp; treatments</h3><p class="note">Ranges depend on your hair's length and thickness.</p><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Root%20touch-up%2C%20full%20head" aria-label="Book Root touch-up, full head, Rs 2,500, on WhatsApp"><span>Root touch-up, full head</span><i></i><b>Rs 2,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Colour%20application" aria-label="Book Colour application, Rs 500, on WhatsApp"><span>Colour application</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Full%20colour%2C%20basic" aria-label="Book Full colour, basic, Rs 3,000–8,000, on WhatsApp"><span>Full colour, basic</span><i></i><b>Rs 3,000–8,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Full%20colour%2C%20blonde" aria-label="Book Full colour, blonde, Rs 6,000–15,000, on WhatsApp"><span>Full colour, blonde</span><i></i><b>Rs 6,000–15,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Streaking" aria-label="Book Streaking, Rs 10,000–25,000, on WhatsApp"><span>Streaking</span><i></i><b>Rs 10,000–25,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Rebonding" aria-label="Book Rebonding, Rs 18,000–28,000, on WhatsApp"><span>Rebonding</span><i></i><b>Rs 18,000–28,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Keratin%20treatment" aria-label="Book Keratin treatment, Rs 14,000–25,000, on WhatsApp"><span>Keratin treatment</span><i></i><b>Rs 14,000–25,000</b></a></li></ul></section>
-<section class="cat"><h3>Hands &amp; feet</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Manicure%20%26%20pedicure" aria-label="Book Manicure & pedicure, Rs 2,500, on WhatsApp"><span>Manicure &amp; pedicure</span><i></i><b>Rs 2,500</b></a></li></ul></section>
-<section class="cat"><h3>Makeup</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Party%20makeup" aria-label="Book Party makeup, Rs 4,000, on WhatsApp"><span>Party makeup</span><i></i><b>Rs 4,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Engagement%20makeup" aria-label="Book Engagement makeup, Rs 10,000, on WhatsApp"><span>Engagement makeup</span><i></i><b>Rs 10,000</b></a></li></ul></section>
+<section class="cat" id="p-brows-waxing"><h3>Brows &amp; waxing</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Eyebrows" aria-label="Book Eyebrows, Rs 200, on WhatsApp"><span>Eyebrows</span><i></i><b>Rs 200</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Upper%20lips" aria-label="Book Upper lips, Rs 100, on WhatsApp"><span>Upper lips</span><i></i><b>Rs 100</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20half%20arms" aria-label="Book Wax, half arms, Rs 700, on WhatsApp"><span>Wax, half arms</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20full%20arms" aria-label="Book Wax, full arms, Rs 1,400, on WhatsApp"><span>Wax, full arms</span><i></i><b>Rs 1,400</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20half%20legs" aria-label="Book Wax, half legs, Rs 900, on WhatsApp"><span>Wax, half legs</span><i></i><b>Rs 900</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Wax%2C%20full%20legs" aria-label="Book Wax, full legs, Rs 1,800, on WhatsApp"><span>Wax, full legs</span><i></i><b>Rs 1,800</b></a></li></ul></section>
+<section class="cat" id="p-skin-facials"><h3>Skin &amp; facials</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Whitening%20bleach" aria-label="Book Whitening bleach, Rs 700, on WhatsApp"><span>Whitening bleach</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Cleansing" aria-label="Book Cleansing, Rs 1,200, on WhatsApp"><span>Cleansing</span><i></i><b>Rs 1,200</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Face%20polish" aria-label="Book Face polish, Rs 2,000, on WhatsApp"><span>Face polish</span><i></i><b>Rs 2,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Whitening%20facial" aria-label="Book Whitening facial, Rs 2,500, on WhatsApp"><span>Whitening facial</span><i></i><b>Rs 2,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Derma%20Cos%20whitening%20facial" aria-label="Book Derma Cos whitening facial, Rs 3,000, on WhatsApp"><span>Derma Cos whitening facial</span><i></i><b>Rs 3,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Derma%20Cos%20anti-ageing%20facial" aria-label="Book Derma Cos anti-ageing facial, Rs 3,000, on WhatsApp"><span>Derma Cos anti-ageing facial</span><i></i><b>Rs 3,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%2024K%20gold%20whitening%20facial" aria-label="Book 24K gold whitening facial, Rs 3,500, on WhatsApp"><span>24K gold whitening facial</span><i></i><b>Rs 3,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Johnson%27s%20facial" aria-label="Book Johnson's facial, Rs 4,500, on WhatsApp"><span>Johnson's facial</span><i></i><b>Rs 4,500</b></a></li></ul></section>
+<section class="cat" id="p-haircuts"><h3>Haircuts</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Haircut%2C%20children" aria-label="Book Haircut, children, Rs 700, on WhatsApp"><span>Haircut, children</span><i></i><b>Rs 700</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Haircut%2C%20adult" aria-label="Book Haircut, adult, Rs 1,500, on WhatsApp"><span>Haircut, adult</span><i></i><b>Rs 1,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Hair%20trim" aria-label="Book Hair trim, Rs 350, on WhatsApp"><span>Hair trim</span><i></i><b>Rs 350</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20U-shape%20cut" aria-label="Book U-shape cut, Rs 500, on WhatsApp"><span>U-shape cut</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Front%20flick" aria-label="Book Front flick, Rs 500, on WhatsApp"><span>Front flick</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Front%20layers" aria-label="Book Front layers, Rs 700, on WhatsApp"><span>Front layers</span><i></i><b>Rs 700</b></a></li></ul></section>
+<section class="cat" id="p-colour-treatments"><h3>Colour &amp; treatments</h3><p class="note">Ranges depend on your hair's length and thickness.</p><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Root%20touch-up%2C%20full%20head" aria-label="Book Root touch-up, full head, Rs 2,500, on WhatsApp"><span>Root touch-up, full head</span><i></i><b>Rs 2,500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Colour%20application" aria-label="Book Colour application, Rs 500, on WhatsApp"><span>Colour application</span><i></i><b>Rs 500</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Full%20colour%2C%20basic" aria-label="Book Full colour, basic, Rs 3,000–8,000, on WhatsApp"><span>Full colour, basic</span><i></i><b>Rs 3,000–8,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Full%20colour%2C%20blonde" aria-label="Book Full colour, blonde, Rs 6,000–15,000, on WhatsApp"><span>Full colour, blonde</span><i></i><b>Rs 6,000–15,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Streaking" aria-label="Book Streaking, Rs 10,000–25,000, on WhatsApp"><span>Streaking</span><i></i><b>Rs 10,000–25,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Rebonding" aria-label="Book Rebonding, Rs 18,000–28,000, on WhatsApp"><span>Rebonding</span><i></i><b>Rs 18,000–28,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Keratin%20treatment" aria-label="Book Keratin treatment, Rs 14,000–25,000, on WhatsApp"><span>Keratin treatment</span><i></i><b>Rs 14,000–25,000</b></a></li></ul></section>
+<section class="cat" id="p-hands-feet"><h3>Hands &amp; feet</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Manicure%20%26%20pedicure" aria-label="Book Manicure & pedicure, Rs 2,500, on WhatsApp"><span>Manicure &amp; pedicure</span><i></i><b>Rs 2,500</b></a></li></ul></section>
+<section class="cat" id="p-makeup"><h3>Makeup</h3><ul><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Party%20makeup" aria-label="Book Party makeup, Rs 4,000, on WhatsApp"><span>Party makeup</span><i></i><b>Rs 4,000</b></a></li><li><a href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20Engagement%20makeup" aria-label="Book Engagement makeup, Rs 10,000, on WhatsApp"><span>Engagement makeup</span><i></i><b>Rs 10,000</b></a></li></ul></section>
     </div>
   </div>
 </section>
@@ -189,14 +215,17 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .visit p{margin:0 0 6px;color:var(--soft)}
 .visit a{text-underline-offset:3px}
 .nw{white-space:nowrap}
+.quick{display:none}
+@media(max-width:520px){.quick{display:flex;flex-wrap:wrap;gap:10px}.quick .btn{min-height:46px;padding:0 20px;color:var(--ox)}}
 @media(max-width:900px){.visit{grid-template-columns:repeat(2,minmax(0,1fr))}.visit h2{grid-column:1/-1}}
 @media(max-width:520px){.visit{grid-template-columns:1fr}}
 </style>
 <section class="wrap visit" id="visit">
-  <h2>Visit <em>us</em></h2>
+  <h2>Visit us</h2>
   <div><h3>Address</h3><p>House C-500, Lane 16<br>Lala Rukh, Wah Cantt</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Blush+Corner+Wah+Cantt">Open in Google Maps</a></p></div>
-  <div><h3>Hours</h3><p>Monday to Sunday</p><p class="nw">11:30 AM to 8:00 PM</p></div>
+  <div><h3>Hours</h3><p>Every day</p><p class="nw">11:30 AM to 8:00 PM</p></div>
   <div><h3>Contact</h3><p>WhatsApp or call<br><a class="nw" href="tel:+923335475542">0333 5475542</a></p><p><a href="https://www.instagram.com/blush__corner/">Instagram</a></p></div>
+  <div class="quick"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blush+Corner+Wah+Cantt">Directions</a><a class="btn" href="tel:+923335475542">Call</a><a class="btn" href="https://www.instagram.com/blush__corner/">Instagram</a></div>
 </section>
 
 <style>
@@ -206,17 +235,18 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .close p{color:#dcc6be;margin:18px auto 32px;max-width:30em}
 footer{background:#1f1216;color:#bfaaa6;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:22px}
-.float{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;z-index:5;box-shadow:0 10px 28px rgb(0 0 0/.25);display:none}
+.float{animation:up .5s var(--ease-out) .9s both;position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;z-index:5;box-shadow:0 10px 28px rgb(0 0 0/.25);display:none}
 @media(max-width:800px){.float{display:flex}footer .wrap{padding-bottom:92px}}
 </style>
 <section class="close">
   <div class="wrap">
-    <h2>Book your <em>time</em></h2>
-    <p>Send us a message with the service and the day you'd like. We'll confirm on WhatsApp.</p>
-    <a class="btn gold" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Message us on WhatsApp</a>
+    <h2>Book your time</h2>
+    <p>Tell us the service and the day you'd like, and we'll confirm your time on WhatsApp.</p>
+    <a class="btn gold" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Book on WhatsApp</a>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Blush Corner · Lala Rukh, Wah Cantt</span><span>Open daily 11:30 AM to 8 PM</span></div></footer>
+</main>
+<footer><div class="wrap"><span>© 2026 Blush Corner, Lala Rukh, Wah Cantt</span><span>Open daily 11:30 AM to 8 PM</span></div></footer>
 <a class="btn gold float" href="https://wa.me/923335475542?text=Hi%20Blush%20Corner%2C%20I%27d%20like%20to%20book%3A%20an%20appointment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Book on WhatsApp</a>
 
 </body>
